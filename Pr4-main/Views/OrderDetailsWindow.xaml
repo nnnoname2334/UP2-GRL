@@ -1,0 +1,111 @@
+<Window FontFamily="Segoe UI" FontSize="13" x:Class="PR3_WPF.Views.OrderDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подробности заказа — Север 56"
+        Height="760" Width="900"
+        MinHeight="620" MinWidth="760"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBrush}"
+        Loaded="Window_Loaded">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="OrderNumberText" Text="Заказ" FontSize="19" FontWeight="Bold"
+                           Foreground="{StaticResource TextBrush}" />
+                <TextBlock x:Name="OrderDateText" Foreground="{StaticResource MutedBrush}"
+                           FontSize="12" Margin="0,5,0,0" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="Закрыть" Style="{StaticResource SecondaryButton}"
+                    VerticalAlignment="Center" Click="CloseButton_Click" />
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D6E4E2" BorderThickness="1"
+                CornerRadius="2" Padding="12" Margin="0,0,0,13">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="СТАТУС" FontSize="12" FontWeight="Bold" Foreground="#858585" />
+                    <TextBlock x:Name="StatusText" Text="—" FontSize="15" FontWeight="SemiBold"
+                               Foreground="#365E80" Margin="0,5,0,0" />
+                    <TextBlock x:Name="DeliveryMethodText" Text="—" Foreground="#506973"
+                               FontSize="12" Margin="0,5,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Text="ИТОГО" FontSize="12" FontWeight="Bold" Foreground="#858585"
+                               HorizontalAlignment="Right" />
+                    <TextBlock x:Name="TotalPriceText" Text="—" FontSize="18" FontWeight="Bold"
+                               Foreground="#102F39" Margin="0,4,0,0" HorizontalAlignment="Right" />
+                    <TextBlock x:Name="TotalQuantityText" Text="—" Foreground="#506973"
+                               FontSize="12" Margin="0,4,0,0" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#D6E4E2" BorderThickness="1"
+                CornerRadius="2" Padding="12" Margin="0,0,0,13">
+            <StackPanel>
+                <TextBlock Text="СПОСОБ ПОЛУЧЕНИЯ" FontSize="12" FontWeight="Bold" Foreground="#858585" />
+                <TextBlock x:Name="DeliveryDetailsText" Text="Загрузка..." TextWrapping="Wrap"
+                           Foreground="#333333" FontSize="13" Margin="0,7,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Состав заказа" FontSize="17" FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,12" />
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="OrderItemsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" BorderBrush="#D6E4E2" BorderThickness="1"
+                                    CornerRadius="2" Padding="15" Margin="0,0,0,9">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding ProductName}" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="#102F39" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding SizeDisplay, StringFormat=Размер: {0}}"
+                                                   FontSize="12" Foreground="#506973" Margin="0,5,0,0" />
+                                        <TextBlock FontSize="12" Foreground="#506973" Margin="0,3,0,0">
+                                            <Run Text="{Binding Quantity}" />
+                                            <Run Text=" шт. × " />
+                                            <Run Text="{Binding UnitPrice, StringFormat={}{0:N2} ₽}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding LineTotal, StringFormat={}{0:N2} ₽}"
+                                               FontSize="15" FontWeight="Bold" Foreground="#102F39"
+                                               VerticalAlignment="Center" Margin="16,0,0,0" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <TextBlock x:Name="StatusMessageText" Grid.Row="4" Text="Загрузка подробностей заказа..."
+                   Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="2,12,0,0" />
+    </Grid>
+</Window>

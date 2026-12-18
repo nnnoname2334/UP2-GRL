@@ -1,0 +1,4 @@
+@host = https://localhost:7186
+GET {{host}}/api/Categories
+###
+GET {{host}}/api/Clothes?search=SV-1

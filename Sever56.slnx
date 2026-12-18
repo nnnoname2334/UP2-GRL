@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Api-main/PR3_API.csproj" />
+  <Project Path="Pr4-main/PR3_WPF.csproj" />
+</Solution>

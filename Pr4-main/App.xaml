@@ -1,0 +1,103 @@
+<Application x:Class="PR3_WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Простые общие цвета для учебного интерфейса -->
+        <SolidColorBrush x:Key="AccentBrush" Color="#BDE8DD" />
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#A4DBCC" />
+        <SolidColorBrush x:Key="PageBrush" Color="#EFF4F3" />
+        <SolidColorBrush x:Key="TextBrush" Color="#102F39" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#506973" />
+
+        <!-- Обычные кнопки WPF, без собственных шаблонов и анимаций -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#BDE8DD" />
+            <Setter Property="Foreground" Value="#102F39" />
+            <Setter Property="BorderBrush" Value="#80C3B5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#F7FBFA" />
+            <Setter Property="Foreground" Value="#102F39" />
+            <Setter Property="BorderBrush" Value="#BCD0CD" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,5" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="BorderBrush" Value="#BDBDBD" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="BorderBrush" Value="#BDBDBD" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="MinHeight" Value="32" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="RowBackground" Value="White" />
+            <Setter Property="AlternatingRowBackground" Value="#EDF6F4" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="RowHeight" Value="28" />
+            <Setter Property="ColumnHeaderHeight" Value="30" />
+            <Setter Property="CanUserAddRows" Value="False" />
+        </Style>
+        <DataTemplate x:Key="Garment">
+            <Grid Background="#E2EEEB">
+                <Viewbox Margin="0,6" Stretch="Uniform">
+                    <Canvas Width="160" Height="124">
+                        <Ellipse Canvas.Left="29" Canvas.Top="114" Width="102" Height="6" Fill="#1F123E42"/>
+                        <Path x:Name="BodyShape" Stroke="#415B61" StrokeThickness="1" Fill="#799DA6"
+                              Data="M57,14 L68,10 Q80,23 92,10 L103,14 141,31 128,60 110,51 112,110 Q80,115 48,110 L50,51 32,60 19,31 Z"/>
+                        <Path x:Name="Trim" Stroke="#650D303A" StrokeThickness="1.5" Fill="Transparent"
+                              Data="M65,12 Q80,32 95,12 M50,51 L53,18 M110,51 L107,18 M49,105 Q80,110 111,105"/>
+                        <Path Stroke="#B9F0DC" StrokeThickness="2" Data="M88,43 L94,37 97,40 100,37 105,43"/>
+                    </Canvas>
+                </Viewbox>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-1"><Setter TargetName="BodyShape" Property="Fill" Value="#F9F5E9"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-2"><Setter TargetName="BodyShape" Property="Fill" Value="#21496A"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-3"><Setter TargetName="BodyShape" Property="Fill" Value="#434A51"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-4"><Setter TargetName="BodyShape" Property="Fill" Value="#528370"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-5"><Setter TargetName="BodyShape" Property="Fill" Value="#97B4C7"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-6"><Setter TargetName="BodyShape" Property="Fill" Value="#B55338"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-7"><Setter TargetName="BodyShape" Property="Fill" Value="#CAAB82"/></DataTrigger>
+                <DataTrigger Binding="{Binding Sku}" Value="SV-8"><Setter TargetName="BodyShape" Property="Fill" Value="#1C5C52"/></DataTrigger>
+                <DataTrigger Binding="{Binding CategoryId}" Value="1">
+                    <Setter TargetName="BodyShape" Property="Data" Value="M57,14 Q51,-3 80,2 Q109,-3 103,14 L125,24 151,97 135,104 111,55 112,110 Q80,115 48,110 L49,55 25,104 9,97 35,24 Z"/>
+                    <Setter TargetName="Trim" Property="Data" Value="M57,14 Q80,41 103,14 M72,25 V49 M88,25 V49 M66,70 H94 Q95,81 103,87 V98 H57 V87 Q65,81 66,70 M49,105 Q80,110 111,105 M12,91 L28,98 M132,98 L148,91"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding CategoryId}" Value="2">
+                    <Setter TargetName="BodyShape" Property="Data" Value="M57,14 L67,10 Q80,27 93,10 L103,14 L125,24 151,97 135,104 111,55 112,110 Q80,115 48,110 L49,55 25,104 9,97 35,24 Z"/>
+                    <Setter TargetName="Trim" Property="Data" Value="M65,12 Q80,33 95,12 M49,105 Q80,110 111,105 M12,91 L28,98 M132,98 L148,91"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding CategoryId}" Value="4">
+                    <Setter TargetName="BodyShape" Property="Data" Value="M57,14 L67,5 H93 L103,14 L125,24 151,97 135,104 111,55 112,110 Q80,115 48,110 L49,55 25,104 9,97 35,24 Z"/>
+                    <Setter TargetName="Trim" Property="Data" Value="M57,14 L67,32 80,18 93,32 103,14 M67,5 L80,18 93,5 M80,18 V110 M88,47 H104 V59 L96,63 88,59 Z M49,105 Q80,110 111,105 M12,91 L28,98 M132,98 L148,91"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,156 @@
+<Window FontFamily="Segoe UI" FontSize="13" x:Class="PR3_WPF.Views.ProductDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка товара" Height="900" Width="1120"
+        MinHeight="760" MinWidth="900" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBrush}">
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="SectionTitle">
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#102F39" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style TargetType="Border" x:Key="SurfaceCard">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#D6E4E2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Основная информация о товаре -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="0.95*" />
+                        <ColumnDefinition Width="1.05*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource SurfaceCard}" Padding="10" Margin="0,0,18,0">
+                        <Grid MinHeight="340" Background="#F1F1F1">
+                            <Image x:Name="ProductImage" Stretch="Uniform" />
+                            <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" x:Name="ImagePlaceholder" Height="295" ContentTemplate="{StaticResource Garment}" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                        <TextBlock x:Name="CategoryText" Foreground="#087568" FontSize="12" FontWeight="Bold" />
+                        <TextBlock x:Name="NameText" Foreground="#102F39" FontSize="20" FontWeight="Bold"
+                                   TextWrapping="Wrap" Margin="0,7,0,8" />
+                        <TextBlock x:Name="PriceText" FontSize="19" FontWeight="Bold" Foreground="#102F39" />
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <TextBlock x:Name="RatingText" Foreground="#85662D" FontWeight="SemiBold" />
+                            <TextBlock Text="  •  " Foreground="#858585" />
+                            <TextBlock x:Name="ReviewCountText" Foreground="#506973" />
+                        </StackPanel>
+                        <TextBlock x:Name="AvailabilityText" Foreground="#34784A" FontWeight="SemiBold" Margin="0,10,0,0" />
+                        <TextBlock x:Name="DescriptionText" Foreground="#555555" FontSize="13"
+                                   TextWrapping="Wrap" Margin="0,18,0,18" />
+
+                        <Border Background="#FAFAFA" CornerRadius="2" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Выберите размер" FontWeight="Bold" Foreground="#102F39" />
+                                <ComboBox x:Name="SizeComboBox" DisplayMemberPath="DisplayName"
+                                          Margin="0,9,0,12" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Количество" VerticalAlignment="Center" Foreground="#555555" />
+                                    <TextBox x:Name="QuantityTextBox" Grid.Column="1" Text="1" Margin="12,0,0,0"
+                                             HorizontalContentAlignment="Center" />
+                                </Grid>
+                                <StackPanel x:Name="AuthenticatedActionsPanel" Margin="0,14,0,0">
+                                    <Button x:Name="AddToCartButton" Content="Добавить в корзину"
+                                            Style="{StaticResource PrimaryButton}" Click="AddToCartButton_Click" />
+                                    <Button x:Name="BuyNowButton" Content="Купить сейчас"
+                                            Style="{StaticResource SecondaryButton}" Margin="0,9,0,0"
+                                            Click="BuyNowButton_Click" />
+                                    <Button x:Name="FavoriteButton" Content="Добавить в избранное"
+                                            Style="{StaticResource SecondaryButton}" Margin="0,9,0,0"
+                                            Click="FavoriteButton_Click" />
+                                </StackPanel>
+                                <TextBlock x:Name="GuestActionsNote" Text="Войдите в аккаунт, чтобы добавлять товары в корзину и избранное, а также оставлять отзывы."
+                                           Foreground="#506973" TextWrapping="Wrap" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Рейтинг и распределение -->
+                <Border Style="{StaticResource SurfaceCard}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <TextBlock Text="Оценки покупателей" Style="{StaticResource SectionTitle}" />
+                        <TextBlock x:Name="RatingDistributionText" Foreground="#506973" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Отзывы -->
+                <Border Style="{StaticResource SurfaceCard}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <TextBlock Text="Отзывы" Style="{StaticResource SectionTitle}" />
+                        <TextBlock x:Name="ReviewsEmptyText" Text="Пока нет отзывов. Станьте первым!"
+                                   Foreground="#506973" Margin="0,0,0,10" />
+                        <ItemsControl x:Name="ReviewsItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#D6E4E2" BorderThickness="0,0,0,1" Padding="0,12">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding UserLogin}" FontWeight="Bold" Foreground="#102F39" />
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding CreatedAtDisplay}"
+                                                           Foreground="#858585" FontSize="12" />
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding RatingDisplay}" Foreground="#85662D" Margin="0,5,0,4" />
+                                            <TextBlock Text="{Binding Text}" Foreground="#555555" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Форма отзыва -->
+                <Border x:Name="ReviewEditorBorder" Style="{StaticResource SurfaceCard}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock x:Name="ReviewEditorTitle" Text="Оставить отзыв" Style="{StaticResource SectionTitle}" />
+                        <TextBlock x:Name="MyReviewStatusText" Foreground="#506973" Margin="0,0,0,10" />
+                        <TextBlock Text="Ваша оценка" Foreground="#555555" />
+                        <ComboBox x:Name="RatingComboBox" SelectedIndex="4" Margin="0,7,0,12">
+                            <ComboBoxItem Content="1 — Очень плохо" Tag="1" />
+                            <ComboBoxItem Content="2 — Плохо" Tag="2" />
+                            <ComboBoxItem Content="3 — Нормально" Tag="3" />
+                            <ComboBoxItem Content="4 — Хорошо" Tag="4" />
+                            <ComboBoxItem Content="5 — Отлично" Tag="5" />
+                        </ComboBox>
+                        <TextBlock Text="Текст отзыва" Foreground="#555555" />
+                        <TextBox x:Name="ReviewTextBox" MinHeight="100" TextWrapping="Wrap"
+                                 AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" Margin="0,7,0,12" />
+                        <Button x:Name="SaveReviewButton" Content="Опубликовать отзыв"
+                                Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                                Click="SaveReviewButton_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="1" Margin="0,15,0,0">
+            <TextBlock x:Name="StatusText" Foreground="#506973" VerticalAlignment="Center" />
+            <Button Content="Закрыть" Style="{StaticResource SecondaryButton}" Width="120"
+                    DockPanel.Dock="Right" Click="CloseButton_Click" />
+        </DockPanel>
+    </Grid>
+</Window>

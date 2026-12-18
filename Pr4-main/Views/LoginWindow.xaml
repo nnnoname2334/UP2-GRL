@@ -1,0 +1,44 @@
+<Window FontFamily="Segoe UI" FontSize="13" x:Class="PR3_WPF.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход в аккаунт" Height="420" Width="460"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBrush}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+            <TextBlock Text="С возвращением!" FontSize="19" FontWeight="Bold" Foreground="#102F39" />
+            <TextBlock Text="Войдите, чтобы пользоваться корзиной и избранным." Foreground="#506973"
+                       FontSize="13" Margin="0,7,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Логин" FontWeight="Normal" Foreground="#333333" Margin="0,0,0,6" />
+            <TextBox x:Name="LoginTextBox" Height="34" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,18">
+            <TextBlock Text="Пароль" FontWeight="Normal" Foreground="#333333" Margin="0,0,0,6" />
+            <PasswordBox x:Name="PasswordBox" Height="34" Padding="11,8" FontSize="13" />
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorTextBlock" Grid.Row="3" Foreground="#A53A34" TextWrapping="Wrap"
+                   FontSize="12" Margin="0,0,0,12" />
+
+        <Button x:Name="LoginButton" Grid.Row="4" Content="Войти" Height="34"
+                Style="{StaticResource PrimaryButton}"
+                FontSize="13" FontWeight="Normal" Cursor="Hand" Click="LoginButton_Click" />
+
+        <TextBlock Grid.Row="5" Text="Доступ к каталогу открыт и без авторизации."
+                   Foreground="#858585" FontSize="12" VerticalAlignment="Bottom"
+                   HorizontalAlignment="Center" Margin="0,15,0,0" />
+    </Grid>
+</Window>

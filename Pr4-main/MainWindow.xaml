@@ -1,0 +1,202 @@
+<Window FontFamily="Segoe UI" FontSize="13" x:Class="PR3_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Север 56"
+        Height="760" Width="1250"
+        MinHeight="680" MinWidth="1040"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBrush}"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="34" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#10363F" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1">
+            <Grid Margin="18,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="СЕВЕР  56" FontSize="21" FontWeight="Bold" Foreground="#C3F1DA" />
+                    <TextBlock Text="Долгопрудный" Foreground="#D7E9E9" FontSize="12" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel x:Name="GuestPanel" Orientation="Horizontal">
+                        <Button Content="Войти" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"
+                                Click="LoginButton_Click" />
+                        <Button Content="Регистрация" Style="{StaticResource PrimaryButton}"
+                                Click="RegisterButton_Click" />
+                    </StackPanel>
+                    <StackPanel x:Name="UserPanel" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                        <Button x:Name="AdminPanelButton" Content="Администрирование" Style="{StaticResource PrimaryButton}"
+                                Margin="0,0,8,0" Visibility="Collapsed" Click="AdminPanelButton_Click" />
+                        <Button Content="Личный кабинет" Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,8,0" Click="OpenAccountButton_Click" />
+                        <Button Content="Избранное" Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,8,0" Click="OpenFavoritesButton_Click" />
+                        <Button Content="Корзина" Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,14,0" Click="OpenCartButton_Click" />
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                            <TextBlock x:Name="UserNameText" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            <TextBlock x:Name="UserRoleText" Foreground="#C3F1DA" FontSize="12" HorizontalAlignment="Right" />
+                        </StackPanel>
+                        <Button Content="Выйти" Style="{StaticResource SecondaryButton}" Click="LogoutButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Поиск и фильтры -->
+        <Border Grid.Row="1" Background="White" Padding="18,12" BorderBrush="#D6E4E2" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                    <TextBlock Text="Городская коллекция" FontSize="19" FontWeight="Bold" Foreground="{StaticResource TextBrush}" />
+                    <TextBlock Text="Название или артикул  ·  Категория  ·  Цена от и до, ₽" FontSize="13"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.2*" />
+                        <ColumnDefinition Width="1.3*" />
+                        <ColumnDefinition Width="0.8*" />
+                        <ColumnDefinition Width="0.8*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="SearchTextBox" Grid.Column="0" Height="34" Margin="0,0,10,0"
+                             VerticalContentAlignment="Center" KeyDown="SearchTextBox_KeyDown"
+                             ToolTip="Название или артикул, например SV-2" />
+                    <ComboBox x:Name="CategoryComboBox" Grid.Column="1" Margin="0,0,10,0"
+                              VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                    <TextBox x:Name="MinPriceTextBox" Grid.Column="2" Height="34" Margin="0,0,10,0"
+                             VerticalContentAlignment="Center" ToolTip="Цена от" />
+                    <TextBox x:Name="MaxPriceTextBox" Grid.Column="3" Height="34" Margin="0,0,10,0"
+                             VerticalContentAlignment="Center" ToolTip="Цена до" />
+                    <Button Grid.Column="4" Content="Найти" Style="{StaticResource PrimaryButton}"
+                            Margin="0,0,8,0" Click="SearchButton_Click" />
+                    <Button Grid.Column="5" Content="Сбросить" Style="{StaticResource SecondaryButton}"
+                            Click="ResetButton_Click" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Каталог -->
+        <Grid Grid.Row="2" Margin="22,18,22,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel LastChildFill="False" Grid.Row="0" Margin="8,0,8,12">
+                <TextBlock x:Name="CatalogStatusText" Text="Загрузка каталога..." Foreground="{StaticResource MutedBrush}"
+                           VerticalAlignment="Center" />
+                <ComboBox x:Name="SortBox" DockPanel.Dock="Right" Width="175" Margin="8,0,0,0" SelectionChanged="SortChanged" SelectedIndex="0">
+                    <ComboBoxItem Content="По названию"/>
+                    <ComboBoxItem Content="Сначала дешевле"/>
+                    <ComboBoxItem Content="Сначала дороже"/>
+                </ComboBox>
+                <Button DockPanel.Dock="Right" Content="Обновить" Style="{StaticResource SecondaryButton}"
+                        Padding="10,5" Click="RefreshButton_Click" />
+            </DockPanel>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="ProductsItemsControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="272" Margin="6" Padding="0" Background="White"
+                                    BorderBrush="#D6E4E2" BorderThickness="1" CornerRadius="8">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="110" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Background="#F1F1F1" CornerRadius="8" ClipToBounds="True">
+                                        <Grid>
+                                            <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource Garment}" />
+                                            <Image Stretch="UniformToFill" Loaded="CatalogProductImage_Loaded" />
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Row="1" Margin="12">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Sku}" Foreground="#526C73" FontSize="12"/>
+                                            <TextBlock Text="{Binding CategoryName}" Foreground="#087568" FontSize="12"
+                                                   FontWeight="Bold" />
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold"
+                                                   Foreground="#102F39" Margin="0,5,0,4" TextWrapping="Wrap"
+                                                   MaxHeight="48" />
+                                        <TextBlock Text="{Binding Description}" Foreground="#506973" FontSize="12"
+                                                   TextWrapping="Wrap" MaxHeight="42" />
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Price, StringFormat={}{0:N2} ₽}" FontSize="17"
+                                                           FontWeight="Bold" Foreground="#102F39" />
+                                                <TextBlock Text="{Binding AverageRating, StringFormat='★ {0:F1}'}"
+                                                           Foreground="#85662D" FontSize="12" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding StockQuantity, StringFormat='Остаток: {0}'}"
+                                                           FontSize="12" Foreground="#506973" HorizontalAlignment="Right" />
+                                                <TextBlock Text="В наличии" FontSize="12" Foreground="#34784A"
+                                                           FontWeight="SemiBold" HorizontalAlignment="Right">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding CanBePurchased}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="Нет в наличии" FontSize="12" Foreground="#A53A34"
+                                                           FontWeight="SemiBold" HorizontalAlignment="Right">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding CanBePurchased}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Button Content="Посмотреть модель" Tag="{Binding Id}" Style="{StaticResource PrimaryButton}"
+                                                HorizontalAlignment="Stretch" Margin="0,13,0,0" Click="DetailsButton_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="3" Background="#FFFFFF" BorderBrush="#D6E4E2" BorderThickness="0,1,0,0">
+            <TextBlock Text="СЕВЕР 56    /    ДОЛГОПРУДНЫЙ" Foreground="#858585"
+                       FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" />
+        </Border>
+    </Grid>
+</Window>

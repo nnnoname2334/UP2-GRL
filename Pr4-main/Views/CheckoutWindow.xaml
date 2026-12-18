@@ -1,0 +1,119 @@
+<Window FontFamily="Segoe UI" FontSize="13" x:Class="PR3_WPF.Views.CheckoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оформление заказа — Север 56"
+        Height="760" Width="900"
+        MinHeight="650" MinWidth="760"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBrush}"
+        Loaded="Window_Loaded">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="Оформление заказа" FontSize="20" FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}" />
+            <TextBlock x:Name="IntroText" Text="Проверьте состав заказа и выберите способ получения."
+                       Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="White" BorderBrush="#D6E4E2" BorderThickness="1"
+                        CornerRadius="2" Padding="12" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Ваш заказ" FontSize="17" FontWeight="Bold"
+                                   Foreground="#102F39" Margin="0,0,0,12" />
+                        <ItemsControl x:Name="CartSummaryItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ProductName}" FontWeight="SemiBold"
+                                                       Foreground="#102F39" TextWrapping="Wrap" />
+                                            <TextBlock Foreground="#506973" FontSize="12">
+                                                <Run Text="Размер: "/><Run Text="{Binding LetterSize}"/><Run Text=" / "/><Run Text="{Binding NumericSize}"/>
+                                                <Run Text=" · Количество: "/><Run Text="{Binding Quantity}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding LineTotal, StringFormat={}{0:N2} ₽}"
+                                                   FontWeight="SemiBold" Foreground="#102F39"
+                                                   VerticalAlignment="Center" Margin="16,0,0,0" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="DirectItemText" Visibility="Collapsed"
+                                   Foreground="#555555" TextWrapping="Wrap" />
+                        <Separator Margin="0,14,0,12" />
+                        <DockPanel>
+                            <TextBlock Text="Итого" FontSize="15" FontWeight="Bold" Foreground="#102F39" />
+                            <TextBlock x:Name="TotalPriceText" DockPanel.Dock="Right"
+                                       Text="0,00 ₽" FontSize="18" FontWeight="Bold" Foreground="#102F39" />
+                        </DockPanel>
+                        <TextBlock x:Name="PriceNoticeText" Margin="0,7,0,0" FontSize="12"
+                                   Foreground="#506973" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" BorderBrush="#D6E4E2" BorderThickness="1"
+                        CornerRadius="2" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Способ получения" FontSize="17" FontWeight="Bold"
+                                   Foreground="#102F39" Margin="0,0,0,14" />
+
+                        <RadioButton x:Name="PickupRadioButton" GroupName="DeliveryMethod"
+                                     Checked="DeliveryMethod_Checked"
+                                     FontSize="15" FontWeight="SemiBold" Foreground="#102F39"
+                                     Content="Самовывоз из пункта выдачи" Margin="0,0,0,10" />
+                        <StackPanel x:Name="PickupPanel" Margin="24,0,0,16">
+                            <TextBlock Text="Выберите активный пункт выдачи:" Foreground="#506973" Margin="0,0,0,7" />
+                            <ComboBox x:Name="PickupPointComboBox" DisplayMemberPath="DisplayName"
+                                      MinHeight="44" />
+                            <TextBlock x:Name="PickupPointsStatusText" Foreground="#B54708"
+                                       FontSize="12" TextWrapping="Wrap" Margin="0,7,0,0" />
+                        </StackPanel>
+
+                        <RadioButton x:Name="DeliveryRadioButton" GroupName="DeliveryMethod"
+                                     IsEnabled="False" Checked="DeliveryMethod_Checked"
+                                     FontSize="15" FontWeight="SemiBold" Foreground="#102F39"
+                                     Content="Доставка по адресу" Margin="0,0,0,10" />
+                        <StackPanel x:Name="DeliveryPanel" Margin="24,0,0,0" Visibility="Collapsed">
+                            <TextBlock Text="Адрес доставки" Foreground="#506973" Margin="0,0,0,7" />
+                            <TextBox x:Name="DeliveryAddressTextBox" MinHeight="44"
+                                     MaxLength="500" ToolTip="Укажите полный адрес доставки" />
+                            <TextBlock Text="Доставка доступна при сумме заказа от 600 ₽."
+                                       Foreground="#506973" FontSize="12" Margin="0,7,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="DeliveryRuleText" Foreground="#506973"
+                                   FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="StatusText" Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap" Margin="0,0,0,12" />
+            <DockPanel Grid.Row="1" LastChildFill="False">
+                <Button Content="Назад" Style="{StaticResource SecondaryButton}"
+                        Width="120" DockPanel.Dock="Left" Click="CancelButton_Click" />
+                <Button x:Name="ConfirmButton" Content="Подтвердить заказ"
+                        Style="{StaticResource PrimaryButton}" Width="210"
+                        DockPanel.Dock="Right" Click="ConfirmButton_Click" />
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>
